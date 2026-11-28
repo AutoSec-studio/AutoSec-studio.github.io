@@ -22,11 +22,12 @@
       --text-muted: #8fa0b5;
       --telegram-blue: #229ed9;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -37,14 +38,17 @@
         radial-gradient(circle at 90% 85%, rgba(0, 210, 255, 0.07) 0%, transparent 40%),
         radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.04) 0%, transparent 50%);
     }
+
     .container {
       width: 100%;
       max-width: 1080px;
     }
+
     header {
       text-align: center;
       margin-bottom: 32px;
     }
+
     .pill-badge {
       display: inline-flex;
       align-items: center;
@@ -54,3 +58,929 @@
       color: var(--accent-green);
       padding: 6px 14px;
       border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-green);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 40%, var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Tabs selector */
+    .bot-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(18, 27, 44, 0.8);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(28, 41, 64, 0.9);
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 245, 155, 0.15), rgba(0, 210, 255, 0.15));
+      border-color: var(--accent-green);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0, 245, 155, 0.15);
+    }
+
+    /* Main Interactive Playground Grid */
+    .playground {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 860px) {
+      .playground { grid-template-columns: 1fr; }
+    }
+
+    /* Left: Simulator Control Room */
+    .control-room {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .room-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .room-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-tag {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Live Telemetry Visualizer */
+    .telemetry-screen {
+      background: #06090f;
+      border: 1px solid #1a2538;
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .telemetry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .telemetry-row:last-child { margin-bottom: 0; }
+
+    .telemetry-label {
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .telemetry-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .val-ok { background: rgba(0, 245, 155, 0.15); color: var(--accent-green); }
+    .val-alert { background: rgba(255, 71, 87, 0.2); color: var(--danger); animation: flash 1s infinite alternate; }
+
+    @keyframes flash {
+      from { opacity: 1; }
+      to { opacity: 0.6; }
+    }
+
+    /* Interactive Simulation Triggers */
+    .sim-actions-box {
+      background: rgba(10, 16, 26, 0.6);
+      border: 1px solid rgba(34, 48, 72, 0.5);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .sim-actions-box h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-sim {
+      background: #141f33;
+      border: 1px solid #233554;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .btn-sim span.sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .btn-sim:hover {
+      background: #1d2d48;
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-sim.danger:hover {
+      border-color: var(--danger);
+      background: rgba(255, 71, 87, 0.1);
+    }
+
+    .btn-reset {
+      grid-column: span 2;
+      background: transparent;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      color: var(--text-muted);
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .btn-reset:hover {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    /* Right: Phone Telegram Mockup */
+    .phone-mockup {
+      background: #0f172a;
+      border: 2px solid #2d3e5b;
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      height: 470px;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 100px;
+      height: 14px;
+      background: #070a10;
+      border-radius: 0 0 10px 10px;
+      margin: 0 auto 12px;
+    }
+
+    .telegram-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--telegram-blue), #00d2ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .tg-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tg-info span {
+      font-size: 11px;
+      color: var(--accent-green);
+    }
+
+    /* Telegram Chat Stream */
+    .tg-chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tg-bubble {
+      background: #1e293b;
+      border-radius: 12px 12px 12px 2px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      border-left: 3px solid var(--accent-green);
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .tg-bubble.alert {
+      border-left-color: var(--danger);
+      background: #24141d;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .tg-bubble .tg-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .tg-bubble pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin: 6px 0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .tg-bubble .tg-time {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    /* Product Specs Card & Direct CTA */
+    .product-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .prod-details h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .prod-details p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 550px;
+    }
+
+    .prod-ctas {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta-pro {
+      background: linear-gradient(135deg, var(--accent-green), #00c97d);
+      color: #06110b;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-cta-pro:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 245, 155, 0.3);
+    }
+
+    .btn-cta-lite {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-cta-lite:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 40px;
+    }
+
+    footer a { color: var(--accent-cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="pill-badge">
+        <span class="live-dot"></span>
+        <span>AUTOSEC LABS — INTERACTIVE BOT SIMULATOR</span>
+      </div>
+      <h1>Test E-Commerce Incidents in Real Time</h1>
+      <p class="subtitle">See how our autonomous watchdogs detect broken checkouts, competitor price drops, and missing ad pixels in under 60 seconds.</p>
+    </header>
+
+    <!-- Bot Selector Tabs -->
+    <div class="bot-tabs">
+      <button class="tab-btn active" onclick="switchBot('shoppulse')">
+        🛒 1. ShopPulse Sentinel (Checkout Guard)
+      </button>
+      <button class="tab-btn" onclick="switchBot('competitor')">
+        📉 2. Competitor Spybot (Price Radar)
+      </button>
+      <button class="tab-btn" onclick="switchBot('pixelguard')">
+        🎯 3. PixelGuard (Ad Tracking Guard)
+      </button>
+      <button class="tab-btn" onclick="switchBot('cartrescue')">
+        ⚡ 4. CartRescue Sentinel (Cart Recovery)
+      </button>
+    </div>
+
+    <!-- Playground Workspace -->
+    <div class="playground">
+      <!-- Left: Interactive Control Room -->
+      <div class="control-room">
+        <div class="room-header">
+          <div class="room-title">
+            <span id="botIcon">🛒</span>
+            <span id="botTitle">ShopPulse Sentinel Telemetry</span>
+          </div>
+          <span class="badge-tag val-ok" id="statusBadge">STATUS: HEALTHY</span>
+        </div>
+
+        <!-- Telemetry Screen -->
+        <div class="telemetry-screen" id="telemetryScreen">
+          <!-- Dynamic Telemetry Rows Injected by JS -->
+        </div>
+
+        <!-- Simulation Buttons -->
+        <div class="sim-actions-box">
+          <h4>⚡ Click an action to simulate a live incident:</h4>
+          <div class="action-buttons" id="actionButtons">
+            <!-- Dynamic Actions Injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Telegram Notification Feed -->
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div class="telegram-header">
+          <div class="tg-avatar">🤖</div>
+          <div class="tg-info">
+            <h4 id="tgBotName">AutoSec Telegram Bot</h4>
+            <span>● 24/7 Silent Monitoring</span>
+          </div>
+        </div>
+
+        <div class="tg-chat-stream" id="tgChatStream">
+          <div class="tg-bubble">
+            <div class="tg-title">🟢 AutoSec Sentinel Online</div>
+            Connected to <code>store.myshopify.com</code>. Telemetry interval set to 60s. All sensors operational.
+            <div class="tg-time">Just now</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Product Card & Direct Links -->
+    <div class="product-bar">
+      <div class="prod-details">
+        <h3 id="productCardTitle">ShopPulse Sentinel Pro v1.0.0</h3>
+        <p id="productCardDesc">Autonomous headless watchdog for Shopify & WooCommerce. Checks checkout availability, payment gateways, and latency without intrusive scripts.</p>
+      </div>
+      <div class="prod-ctas">
+        <a id="btnWhop" href="https://whop.com/autosec/" target="_blank" class="btn-cta-pro">🛒 Buy Pro ($10)</a>
+        <a id="btnPayhip" href="https://payhip.com/b/fZx6v" target="_blank" class="btn-cta-pro" style="background:#00d2ff; color:#03141f;">💳 Payhip ($10)</a>
+        <a id="btnGithub" href="https://github.com/AutoSec-studio/shoppulse-sentinel" target="_blank" class="btn-cta-lite">⭐ GitHub Lite (Free)</a>
+      </div>
+    </div>
+
+    <footer>
+      Built with ⚡ by <a href="https://t.me/autosec_studio" target="_blank">AutoSec Studio</a> • 1 High-Impact E-Commerce Automation Shipped Daily.
+    </footer>
+  </div>
+
+  <script>
+    // State data for 3 bots
+    const BOTS = {
+      shoppulse: {
+        title: "ShopPulse Sentinel Telemetry",
+        icon: "🛒",
+        prodTitle: "ShopPulse Sentinel v1.0.0 (Pro)",
+        prodDesc: "Prevents silent checkout crashes, payment gateway 502/504 errors, and slow cart latency on Shopify & WooCommerce.",
+        whopLink: "https://whop.com/autosec/",
+        payhipLink: "https://payhip.com/b/fZx6v",
+        githubLink: "https://github.com/AutoSec-studio/shoppulse-sentinel",
+        telemetry: [
+          { label: "STORE TARGET", val: "my-luxury-store.myshopify.com", id: "t_target" },
+          { label: "CHECKOUT ENDPOINT", val: "HTTP 200 OK (Healthy)", id: "t_status", ok: true },
+          { label: "GATEWAY LATENCY", val: "340ms (Nominal)", id: "t_latency", ok: true },
+          { label: "CART API INTEGRITY", val: "PASS (Payload Valid)", id: "t_cart", ok: true }
+        ],
+        actions: [
+          {
+            title: "💥 Gateway 502 Error",
+            sub: "Simulate payment server down",
+            danger: true,
+            fn: () => triggerShopPulse502()
+          },
+          {
+            title: "🐢 Extreme Latency Spike",
+            sub: "Simulate 8.4s checkout delay",
+            danger: true,
+            fn: () => triggerShopPulseLatency()
+          },
+          {
+            title: "🔄 Reset to Healthy",
+            sub: "Clear active incidents",
+            isReset: true,
+            fn: () => resetShopPulse()
+          }
+        ]
+      },
+      competitor: {
+        title: "Competitor Spybot Intelligence",
+        icon: "📉",
+        prodTitle: "CompetitorPulse Spybot v1.0.0 (Pro)",
+        prodDesc: "Stealth radar that scrapes competitor Shopify catalogs & price changes without proxy fees or getting blocked.",
+        whopLink: "https://whop.com/autosec/",
+        payhipLink: "https://payhip.com/",
+        githubLink: "https://github.com/AutoSec-studio/competitor-spybot",
+        telemetry: [
+          { label: "TRACKED TARGET", val: "rival-sneakers.com/products.json", id: "t_target" },
+          { label: "KEY PRODUCT", val: "Air Ultra Runners ($89.00)", id: "t_product", ok: true },
+          { label: "COMPETITOR STOCK", val: "IN STOCK (142 units)", id: "t_stock", ok: true },
+          { label: "PRICE COMPARISON", val: "PARITY (Matches our price)", id: "t_diff", ok: true }
+        ],
+        actions: [
+          {
+            title: "📉 Competitor -25% Drop",
+            sub: "Rival cuts price to $66.75",
+            danger: true,
+            fn: () => triggerCompetitorDrop()
+          },
+          {
+            title: "📦 Competitor Stockout",
+            sub: "Rival inventory drops to 0",
+            danger: false,
+            fn: () => triggerCompetitorStockout()
+          },
+          {
+            title: "🔄 Reset Radar",
+            sub: "Reset baseline prices",
+            isReset: true,
+            fn: () => resetCompetitor()
+          }
+        ]
+      },
+      pixelguard: {
+        title: "PixelGuard Tag Watchdog",
+        icon: "🎯",
+        prodTitle: "PixelGuard Sentinel v1.0.0 (Pro)",
+        prodDesc: "Monitors Meta Pixel, Google Tag Manager & TikTok pixels 24/7 to prevent silent ad spend waste from broken purchase tags.",
+        whopLink: "https://whop.com/autosec/",
+        payhipLink: "https://payhip.com/",
+        githubLink: "https://github.com/AutoSec-studio/pixelguard",
+        telemetry: [
+          { label: "INSPECTED DOMAIN", val: "trendwear-boutique.com", id: "t_target" },
+          { label: "META PIXEL (fbq)", val: "ACTIVE (ID: 8847192039)", id: "t_meta", ok: true },
+          { label: "GOOGLE TAG (G-)", val: "ACTIVE (ID: G-49X82910)", id: "t_ga4", ok: true },
+          { label: "PURCHASE EVENT HOOK", val: "CONNECTED (Thank You page)", id: "t_hook", ok: true }
+        ],
+        actions: [
+          {
+            title: "🚫 Broken Meta Pixel",
+            sub: "App update strips fbq script",
+            danger: true,
+            fn: () => triggerPixelBreak()
+          },
+          {
+            title: "⚠️ Unmapped Purchase Event",
+            sub: "Thank-you page tag missing",
+            danger: true,
+            fn: () => triggerPurchaseDrop()
+          },
+          {
+            title: "🔄 Reset Tag Health",
+            sub: "Restore all pixel sensors",
+            isReset: true,
+            fn: () => resetPixel()
+          }
+        ]
+      },
+      cartrescue: {
+        title: "CartRescue Sentinel Telemetry",
+        icon: "⚡",
+        prodTitle: "CartRescue Sentinel v1.0.0 (Pro)",
+        prodDesc: "Autonomous webhook engine that intercepts abandoned checkouts in <90s. Triggers Telegram alerts with 1-click WhatsApp recovery links.",
+        whopLink: "https://whop.com/autosec/",
+        payhipLink: "https://payhip.com/",
+        githubLink: "https://github.com/AutoSec-studio/cartrescue",
+        telemetry: [
+          { label: "STORE WEBHOOK", val: "POST /webhook/shopify (Active)", id: "t_target", ok: true },
+          { label: "PENDING ABANDONED", val: "0 Carts (Queue Clean)", id: "t_status", ok: true },
+          { label: "RECOVERY TIME TARGET", val: "<90 seconds (Real-Time)", id: "t_latency", ok: true },
+          { label: "WHATSAPP 1-CLICK API", val: "CONNECTED (wa.me Hook)", id: "t_cart", ok: true }
+        ],
+        actions: [
+          {
+            title: "🛒 Abandoned $149 Cart",
+            sub: "Customer leaves checkout session",
+            danger: true,
+            fn: () => triggerAbandonedCart()
+          },
+          {
+            title: "🔥 VIP $480 Checkout Abandon",
+            sub: "High-value buyer drops checkout",
+            danger: true,
+            fn: () => triggerVipAbandonedCart()
+          },
+          {
+            title: "🔄 Reset Cart Queue",
+            sub: "Clear pending checkout alerts",
+            isReset: true,
+            fn: () => resetCartRescue()
+          }
+        ]
+      }
+    };
+
+    let currentBot = 'shoppulse';
+
+    // Simple Synthesizer Audio Ping for Telegram
+    function playBeep(isAlert = false) {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        if (isAlert) {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(440, audioCtx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.2);
+        }
+      } catch(e) {}
+    }
+
+    function renderBot(botKey) {
+      const data = BOTS[botKey];
+      document.getElementById('botIcon').textContent = data.icon;
+      document.getElementById('botTitle').textContent = data.title;
+      document.getElementById('productCardTitle').textContent = data.prodTitle;
+      document.getElementById('productCardDesc').textContent = data.prodDesc;
+      document.getElementById('btnWhop').href = data.whopLink;
+      document.getElementById('btnPayhip').href = data.payhipLink;
+      document.getElementById('btnGithub').href = data.githubLink;
+
+      // Telemetry Screen
+      const telBox = document.getElementById('telemetryScreen');
+      telBox.innerHTML = '';
+      data.telemetry.forEach(row => {
+        const div = document.createElement('div');
+        div.className = 'telemetry-row';
+        div.innerHTML = `
+          <span class="telemetry-label">${row.label}</span>
+          <span class="telemetry-val ${row.ok ? 'val-ok' : ''}" id="${row.id}">${row.val}</span>
+        `;
+        telBox.appendChild(div);
+      });
+
+      // Actions
+      const actBox = document.getElementById('actionButtons');
+      actBox.innerHTML = '';
+      data.actions.forEach(act => {
+        const btn = document.createElement('button');
+        if (act.isReset) {
+          btn.className = 'btn-reset';
+          btn.innerHTML = `${act.title} • <span>${act.sub}</span>`;
+        } else {
+          btn.className = `btn-sim ${act.danger ? 'danger' : ''}`;
+          btn.innerHTML = `<strong>${act.title}</strong><span class="sub">${act.sub}</span>`;
+        }
+        btn.onclick = act.fn;
+        actBox.appendChild(btn);
+      });
+    }
+
+    function switchBot(botKey) {
+      currentBot = botKey;
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', 
+          (botKey === 'shoppulse' && idx === 0) ||
+          (botKey === 'competitor' && idx === 1) ||
+          (botKey === 'pixelguard' && idx === 2) ||
+          (botKey === 'cartrescue' && idx === 3)
+        );
+      });
+      document.getElementById('statusBadge').className = 'badge-tag val-ok';
+      document.getElementById('statusBadge').textContent = 'STATUS: HEALTHY';
+      renderBot(botKey);
+    }
+
+    function addTelegramAlert(title, text, isAlert = true) {
+      playBeep(isAlert);
+      const chat = document.getElementById('tgChatStream');
+      const bubble = document.createElement('div');
+      bubble.className = `tg-bubble ${isAlert ? 'alert' : ''}`;
+      
+      const now = new Date();
+      const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0') + ':' + now.getSeconds().toString().padStart(2, '0');
+
+      bubble.innerHTML = `
+        <div class="tg-title">${title}</div>
+        <div>${text}</div>
+        <div class="tg-time">${timeStr}</div>
+      `;
+      chat.appendChild(bubble);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    // --- ShopPulse Sentinel Actions ---
+    function triggerShopPulse502() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = 'INCIDENT: 502 BAD GATEWAY';
+
+      const st = document.getElementById('t_status');
+      st.className = 'telemetry-val val-alert';
+      st.textContent = 'HTTP 502 (Stripe/Shopify Drop)';
+
+      addTelegramAlert(
+        '🚨 CRITICAL: Checkout Gateway Crash (502)',
+        'ShopPulse detected checkout failure on <code>my-luxury-store.myshopify.com</code>!<br><pre>Status: 502 Bad Gateway\nLost GMV Rate: ~$180/hr\nAction: Immediate Storeowner Attention</pre>',
+        true
+      );
+    }
+
+    function triggerShopPulseLatency() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = 'INCIDENT: HIGH LATENCY SPIKE';
+
+      const lat = document.getElementById('t_latency');
+      lat.className = 'telemetry-val val-alert';
+      lat.textContent = '8,420ms (Severe Drag)';
+
+      addTelegramAlert(
+        '⚠️ HIGH LATENCY WARNING: Checkout Drag',
+        'Checkout response time spiked to <b>8.42s</b> (Threshold: 2.50s). Mobile abandonment probability: 74%.',
+        true
+      );
+    }
+
+    function resetShopPulse() {
+      document.getElementById('statusBadge').className = 'badge-tag val-ok';
+      document.getElementById('statusBadge').textContent = 'STATUS: HEALTHY';
+      renderBot('shoppulse');
+      addTelegramAlert('✅ ShopPulse: Incident Resolved', 'All checkout endpoints responding 200 OK (340ms). Baseline restored.', false);
+    }
+
+    // --- Competitor Spybot Actions ---
+    function triggerCompetitorDrop() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = 'RADAR ALERT: UNDERCUT DETECTED';
+
+      const diff = document.getElementById('t_diff');
+      diff.className = 'telemetry-val val-alert';
+      diff.textContent = '-25.0% UNDERCUT ($66.75)';
+
+      addTelegramAlert(
+        '📉 COMPETITOR PRICE DROP: -25.0%',
+        'Target <code>rival-sneakers.com</code> updated product:<br><pre>Product: Air Ultra Runners\nOld Price: $89.00\nNew Price: $66.75 (-$22.25)\nStock: 142 units</pre>Auto-repricing suggestion: match to $69.00 to preserve margin.',
+        true
+      );
+    }
+
+    function triggerCompetitorStockout() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = 'OPPORTUNITY: COMPETITOR STOCKOUT';
+
+      const stock = document.getElementById('t_stock');
+      stock.className = 'telemetry-val val-alert';
+      stock.textContent = 'OUT OF STOCK (0 units)';
+
+      addTelegramAlert(
+        '🚀 ARBITRAGE OPPORTUNITY: Competitor Stockout',
+        'Competitor <code>rival-sneakers.com</code> is now <b>OUT OF STOCK</b> on <i>Air Ultra Runners</i>. Recommended: Scale ad budget on your winning SKU.',
+        false
+      );
+    }
+
+    function resetCompetitor() {
+      document.getElementById('statusBadge').className = 'badge-tag val-ok';
+      document.getElementById('statusBadge').textContent = 'STATUS: HEALTHY';
+      renderBot('competitor');
+      addTelegramAlert('🔄 Spybot Radar Reset', 'Baseline catalog synced. 1,420 SKUs indexed.', false);
+    }
+
+    // --- PixelGuard Actions ---
+    function triggerPixelBreak() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = 'PIXEL LEAK DETECTED';
+
+      const meta = document.getElementById('t_meta');
+      meta.className = 'telemetry-val val-alert';
+      meta.textContent = 'MISSING (Script Stripped)';
+
+      addTelegramAlert(
+        '🛑 PIXEL LEAK: Meta Pixel Missing (fbq)',
+        'PixelGuard detected Meta Pixel ID <code>8847192039</code> is <b>NOT FIRING</b> on <code>trendwear-boutique.com</code>!<br><pre>Risk: Burning Meta Ads without ROAS attribution.\nPossible Cause: Recent Shopify theme or app update.</pre>',
+        true
+      );
+    }
+
+    function triggerPurchaseDrop() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = 'CRITICAL: PURCHASE EVENT UNMAPPED';
+
+      const hook = document.getElementById('t_hook');
+      hook.className = 'telemetry-val val-alert';
+      hook.textContent = 'DROPPED (Event not firing)';
+
+      addTelegramAlert(
+        '⚠️ CONVERSION TRACKING FAILED: /order/complete',
+        'The <b>Purchase</b> event trigger failed to fire on checkout confirmation. GA4 and Meta Ads will report 0 sales for recent traffic.',
+        true
+      );
+    }
+
+    function resetPixel() {
+      document.getElementById('statusBadge').className = 'badge-tag val-ok';
+      document.getElementById('statusBadge').textContent = 'STATUS: HEALTHY';
+      renderBot('pixelguard');
+      addTelegramAlert('✅ PixelGuard: All Pixels Verified', 'Meta Pixel, GA4, and Purchase hooks verified and transmitting.', false);
+    }
+
+    // --- CartRescue Sentinel Actions ---
+    function triggerAbandonedCart() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = 'CART ABANDONED: $149.00';
+
+      const status = document.getElementById('t_status');
+      if (status) {
+        status.className = 'telemetry-val val-alert';
+        status.textContent = '1 Abandoned Cart Intercepted';
+      }
+
+      addTelegramAlert(
+        '🛒 CartRescue: Checkout Abandoned ($149.00)',
+        'Customer: <b>Sarah Connor</b> (+1 555-0192)<br>Items: <i>Luxury Merino Sweater (x1)</i><br><pre>Cart Value: $149.00\nRecovery Time: 48s ago\nAction: 1-Click WhatsApp Ready</pre><a href="https://wa.me/15550192?text=Hi%20Sarah!%20Here%20is%2010%%20off%20your%20cart" target="_blank" style="color:#00f59b;font-weight:700;">💬 Open 1-Click WhatsApp Recovery</a>',
+        true
+      );
+    }
+
+    function triggerVipAbandonedCart() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = '🔥 VIP HIGH-VALUE ABANDON: $480.00';
+
+      const status = document.getElementById('t_status');
+      if (status) {
+        status.className = 'telemetry-val val-alert';
+        status.textContent = '🔥 VIP Cart Intercepted ($480.00)';
+      }
+
+      addTelegramAlert(
+        '🔥 CRITICAL: VIP High-Value Cart Dropped!',
+        'Customer: <b>Marcus Sterling</b> (+34 600-112233)<br>Items: <i>Wholesale Apparel Pack (x3)</i><br><pre>Cart Value: $480.00 USD\nTier: VIP Tier (Over $100)\nHigh Priority: Immediate Human Touch Recommended</pre><a href="https://wa.me/34600112233?text=Hi%20Marcus!%20Special%20VIP%20checkout%20link" target="_blank" style="color:#00f59b;font-weight:700;">💬 Send VIP WhatsApp Offer</a>',
+        true
+      );
+    }
+
+    function resetCartRescue() {
+      document.getElementById('statusBadge').className = 'badge-tag val-ok';
+      document.getElementById('statusBadge').textContent = 'STATUS: HEALTHY';
+      renderBot('cartrescue');
+      addTelegramAlert('✅ CartRescue: Queue Cleared', 'All checkout webhooks synced. Ready for next incoming cart.', false);
+    }
+
+    // Initialize
+    renderBot('shoppulse');
+  </script>
+</body>
+</html>
