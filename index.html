@@ -508,6 +508,9 @@
       <button class="tab-btn" onclick="switchBot('cartrescue')">
         ⚡ 4. CartRescue Sentinel (Cart Recovery)
       </button>
+      <button class="tab-btn" onclick="switchBot('reviewsentinel')">
+        ⭐ 5. ReviewSentinel (Reputation Guard)
+      </button>
     </div>
 
     <!-- Playground Workspace -->
@@ -717,6 +720,41 @@
             fn: () => resetCartRescue()
           }
         ]
+      },
+      reviewsentinel: {
+        title: "ReviewSentinel Reputation Telemetry",
+        icon: "⭐",
+        prodTitle: "ReviewSentinel Pro v1.0.0",
+        prodDesc: "Autonomous watchdog for Trustpilot & Google Reviews. Detects 1-star reviews in <15m and drafts instant damage-control replies.",
+        whopLink: "https://whop.com/autosec/",
+        payhipLink: "https://payhip.com/",
+        githubLink: "https://github.com/AutoSec-studio/reviewsentinel",
+        telemetry: [
+          { label: "MONITORED TARGET", val: "yourstore.com (Trustpilot)", id: "t_target", ok: true },
+          { label: "AVERAGE RATING", val: "4.8 ★ / 5.0 (Healthy)", id: "t_status", ok: true },
+          { label: "CRISIS SENSOR", val: "ARMED (15m Interval)", id: "t_latency", ok: true },
+          { label: "DAMAGE-CONTROL AI", val: "READY (Auto-Drafting)", id: "t_cart", ok: true }
+        ],
+        actions: [
+          {
+            title: "⭐ 1-Star Review Crisis",
+            sub: "Simulate angry Trustpilot review",
+            danger: true,
+            fn: () => triggerOneStarReview()
+          },
+          {
+            title: "🚨 Competitor Review Bomb",
+            sub: "Simulate fake scam allegation",
+            danger: true,
+            fn: () => triggerReviewBomb()
+          },
+          {
+            title: "🔄 Reset Reputation",
+            sub: "Restore healthy 4.8★ baseline",
+            isReset: true,
+            fn: () => resetReviewSentinel()
+          }
+        ]
       }
     };
 
@@ -797,7 +835,8 @@
           (botKey === 'shoppulse' && idx === 0) ||
           (botKey === 'competitor' && idx === 1) ||
           (botKey === 'pixelguard' && idx === 2) ||
-          (botKey === 'cartrescue' && idx === 3)
+          (botKey === 'cartrescue' && idx === 3) ||
+          (botKey === 'reviewsentinel' && idx === 4)
         );
       });
       document.getElementById('statusBadge').className = 'badge-tag val-ok';
@@ -977,6 +1016,48 @@
       document.getElementById('statusBadge').textContent = 'STATUS: HEALTHY';
       renderBot('cartrescue');
       addTelegramAlert('✅ CartRescue: Queue Cleared', 'All checkout webhooks synced. Ready for next incoming cart.', false);
+    }
+
+    // --- ReviewSentinel Actions ---
+    function triggerOneStarReview() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = '1-STAR REVIEW ALERT: TRUSTPILOT';
+
+      const status = document.getElementById('t_status');
+      if (status) {
+        status.className = 'telemetry-val val-alert';
+        status.textContent = '3.9 ★ (Negative Spike)';
+      }
+
+      addTelegramAlert(
+        '⚠️ NEGATIVE REVIEW DETECTED: Trustpilot (1★)',
+        'Author: <b>David Miller</b><br>Rating: ★☆☆☆☆ (1/5)<br>Review: <i>"Package was delayed and zipper was broken. Disappointed."</i><br><pre>Source: Trustpilot\nSeverity: HIGH\nStatus: Unanswered</pre><b>🛡️ Suggested Damage-Control Reply:</b><br><pre>Hi David, we sincerely apologize. Please email support@yourstore.com with your order # so we can issue an immediate replacement today.</pre><a href="https://trustpilot.com" target="_blank" style="color:#00f59b;font-weight:700;">🔗 View & Post Public Response</a>',
+        true
+      );
+    }
+
+    function triggerReviewBomb() {
+      document.getElementById('statusBadge').className = 'badge-tag val-alert';
+      document.getElementById('statusBadge').textContent = '🚨 CRISIS: FAKE SCAM ALLEGATION';
+
+      const status = document.getElementById('t_status');
+      if (status) {
+        status.className = 'telemetry-val val-alert';
+        status.textContent = 'CRITICAL ALLEGATION FLAGGED';
+      }
+
+      addTelegramAlert(
+        '🚨 CRITICAL REPUTATION CRISIS: Allegation Detected',
+        'Author: <b>Anonymous Buyer</b><br>Rating: ★☆☆☆☆ (1/5)<br>Review: <i>"Total scam! Fake tracking number, never arrived. Fraud!"</i><br><pre>Flagged Keywords: scam, fake, fraud, never arrived\nSeverity: CRITICAL\nAd Spend At Risk: HIGH</pre><b>🛡️ Damage-Control Response:</b><br><pre>Hello, we are deeply concerned. We are a verified business and take this seriously. Please contact management at support@yourstore.com immediately so we can investigate and make this right.</pre><a href="https://trustpilot.com" target="_blank" style="color:#ff4757;font-weight:700;">🚨 Defuse on Trustpilot Now</a>',
+        true
+      );
+    }
+
+    function resetReviewSentinel() {
+      document.getElementById('statusBadge').className = 'badge-tag val-ok';
+      document.getElementById('statusBadge').textContent = 'STATUS: HEALTHY';
+      renderBot('reviewsentinel');
+      addTelegramAlert('✅ ReviewSentinel: All Reviews Verified', 'Trustpilot score synced: 4.8 ★ / 5.0. No active crisis.', false);
     }
 
     // Initialize
